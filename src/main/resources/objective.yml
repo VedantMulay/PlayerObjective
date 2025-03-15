@@ -1,0 +1,20 @@
+name: "Server Tutorial Task"
+description: This is the description of the all tasks
+#When to trigger the objective
+trigger: ON_FIRST_JOIN
+on-complete:
+  action: []
+tasks:
+  break-cobblestone:
+    name: Break Cobblestone
+    description: Break Cobblestone for rewards
+    type: BLOCK_BREAK
+    amount: 20
+    material: COBBLESTONE
+    action:
+      diamonds:
+        type: COMMAND
+        data: "give {player} minecraft:diamond 1"
+      message:
+        type: MESSAGE
+        data: "Congrats {player}, you have completed your first task!"
