@@ -10,8 +10,8 @@ import java.util.Map;
 
 public abstract class Objective {
 
-    private String name;
-    private String description;
+    private final String name;
+    private final String description;
     private Action action;
     private Map<String, Task> taskList = new HashMap<>();
 
@@ -27,5 +27,17 @@ public abstract class Objective {
 
     public Task getTask(String id) {
         return taskList.get(id);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Action getAction() {
+        return action;
     }
 }
