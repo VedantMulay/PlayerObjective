@@ -2,3 +2,4 @@ name: PlayerObjective
 version: '${project.version}'
 main: lol.vedant.playerobjective.PlayerObjective
 api-version: '1.19'
+

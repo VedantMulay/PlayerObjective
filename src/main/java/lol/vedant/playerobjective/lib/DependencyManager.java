@@ -1,0 +1,35 @@
+package lol.vedant.playerobjective.lib;
+
+import lol.vedant.playerobjective.PlayerObjective;
+import net.byteflux.libby.BukkitLibraryManager;
+import net.byteflux.libby.Library;
+import net.byteflux.libby.relocation.Relocation;
+
+public class DependencyManager {
+
+    private final PlayerObjective plugin;
+    BukkitLibraryManager libraryManager;
+
+    public DependencyManager(PlayerObjective plugin) {
+        this.plugin = plugin;
+        this.libraryManager = new BukkitLibraryManager(plugin);
+    }
+
+    public void installDependencies() {
+        Library acf = Library.builder()
+                .artifactId("acf-bukkit")
+                .groupId("co{}aikar")
+                .version("0.5.1-SNAPSHOT")
+                .relocate(Relocation.builder()
+                        .pattern("co{}aikar{}acf-bukkit")
+                        .relocatedPattern("lol{}vedant{}playerobjectives{}libs{}acf-bukkit")
+                        .build())
+                .repository("https://repo.aikar.co/content/groups/aikar/")
+                .build();
+
+
+
+        libraryManager.addMavenCentral();
+        libraryManager.loadLibrary(acf);
+    }
+}
