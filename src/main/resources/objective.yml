@@ -12,9 +12,18 @@ tasks:
     amount: 20
     material: COBBLESTONE
     action:
-      diamonds:
-        type: COMMAND
-        data: "give {player} minecraft:diamond 1"
-      message:
-        type: MESSAGE
-        data: "Congrats {player}, you have completed your first task!"
+      - '[COMMAND] give {player} minecraft:diamond 1'
+      - '[MESSAGE] &aCongrats on completing the task'
+  message:
+    name: "Type the word in chat"
+    description: "Type ""hello"" in the chat"
+    type: MESSAGE_SEND
+    message: "type this message"
+    action: []
+  location_reach:
+    name: "Reach to the barn"
+    description: "Reach to the barn to farm wheat"
+    type: LOCATION_REACH
+    location: 24, 2421, 4242
+    trigger_radius: 100
+    action: []

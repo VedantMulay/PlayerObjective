@@ -6,7 +6,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class PlayerObjective extends JavaPlugin {
 
     public static PlayerObjective instance;
-    private DependencyManager dependencyManager;
+    public DependencyManager dependencyManager;
 
     @Override
     public void onEnable() {

@@ -3,11 +3,13 @@ package lol.vedant.playerobjective.objective.task;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
+import java.util.List;
+
 public class BlockPlaceTask extends Task {
 
-    private Material material;
-    private int amount;
-    private int acheivedAmount;
+    private final Material material;
+    private final int amount;
+    private final int acheivedAmount;
 
 
     public BlockPlaceTask(ConfigurationSection config) {

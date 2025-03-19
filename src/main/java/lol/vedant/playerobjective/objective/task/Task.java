@@ -1,19 +1,37 @@
 package lol.vedant.playerobjective.objective.task;
 
-import lol.vedant.playerobjective.objective.ObjectiveType;
 import org.bukkit.configuration.ConfigurationSection;
 
-public abstract class Task {
+import java.util.List;
+
+public class Task {
 
 
     private final String name;
     private final String description;
-    private final ObjectiveType type;
-
+    private final TaskType type;
+    private final List<String> completeAction;
 
     public Task(ConfigurationSection config) {
         this.name = config.getString("name");
         this.description = config.getString("description");
-        this.type = ObjectiveType.valueOf(config.getString("type"));
+        this.type = TaskType.valueOf(config.getString("type"));
+        this.completeAction = config.getStringList("action");
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public TaskType getType() {
+        return type;
+    }
+
+    public List<String> getCompleteAction() {
+        return completeAction;
     }
 }

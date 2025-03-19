@@ -8,12 +8,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public abstract class Objective {
+public class Objective {
 
     private final String name;
     private final String description;
-    private Action action;
-    private Map<String, Task> taskList = new HashMap<>();
+    public Action action;
+    public Map<String, Task> taskList = new HashMap<>();
 
     public Objective(ConfigurationSection config) {
         this.name = config.getString("name");
