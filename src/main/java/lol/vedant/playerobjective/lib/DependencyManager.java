@@ -27,9 +27,21 @@ public class DependencyManager {
                 .repository("https://repo.aikar.co/content/groups/aikar/")
                 .build();
 
+        Library xseries = Library.builder()
+                .artifactId("XSeries")
+                .groupId("com{}github{}cryptomorin")
+                .version("13.1.0")
+                .relocate(Relocation.builder()
+                        .pattern("com{}github{}cryptomorin")
+                        .relocatedPattern("lol{}vedant{}playerobjectives{}libs{}xseries")
+                        .build()
+                )
+                .build();
+
 
 
         libraryManager.addMavenCentral();
         libraryManager.loadLibrary(acf);
+        libraryManager.loadLibrary(xseries);
     }
 }
