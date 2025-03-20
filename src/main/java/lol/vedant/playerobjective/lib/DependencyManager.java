@@ -20,11 +20,11 @@ public class DependencyManager {
                 .artifactId("acf-bukkit")
                 .groupId("co{}aikar")
                 .version("0.5.1-SNAPSHOT")
+                .repository("https://repo.aikar.co/content/groups/aikar/")
                 .relocate(Relocation.builder()
                         .pattern("co{}aikar{}acf-bukkit")
                         .relocatedPattern("lol{}vedant{}playerobjectives{}libs{}acf-bukkit")
                         .build())
-                .repository("https://repo.aikar.co/content/groups/aikar/")
                 .build();
 
         Library xseries = Library.builder()
@@ -36,12 +36,15 @@ public class DependencyManager {
                         .relocatedPattern("lol{}vedant{}playerobjectives{}libs{}xseries")
                         .build()
                 )
+                .repository("https://repo1.maven.org/maven2/")
                 .build();
 
 
 
-        libraryManager.addMavenCentral();
+
         libraryManager.loadLibrary(acf);
+        libraryManager.addMavenCentral();
         libraryManager.loadLibrary(xseries);
+
     }
 }
