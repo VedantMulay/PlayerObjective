@@ -2,7 +2,6 @@ package lol.vedant.playerobjective.objective.task;
 
 import org.bukkit.configuration.ConfigurationSection;
 
-import java.util.List;
 
 public class MessageSendTask extends Task {
 
@@ -13,5 +12,7 @@ public class MessageSendTask extends Task {
         this.message = config.getString("message");
     }
 
-
+    public String getMessage() {
+        return message;
+    }
 }
