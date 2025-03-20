@@ -1,6 +1,5 @@
 package lol.vedant.playerobjective.objective;
 
-import lol.vedant.playerobjective.action.Action;
 import lol.vedant.playerobjective.objective.task.Task;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -12,16 +11,17 @@ public class Objective {
 
     private final String name;
     private final String description;
-    public Action action;
-    public Map<String, Task> taskList = new HashMap<>();
+    public final List<String> action;
+    public Map<Integer, Task> taskList = new HashMap<>();
+    public int taskAmount = 0;
 
     public Objective(ConfigurationSection config) {
         this.name = config.getString("name");
         this.description = config.getString("description");
-        //Init the action variable
+        this.action = config.getStringList("action");
     }
 
-    public Map<String, Task> getTaskList() {
+    public Map<Integer, Task> getTaskList() {
         return taskList;
     }
 
@@ -37,7 +37,11 @@ public class Objective {
         return description;
     }
 
-    public Action getAction() {
+    public List<String> getAction() {
         return action;
+    }
+
+    public void setTaskAmount(int taskAmount) {
+        this.taskAmount = taskAmount;
     }
 }
