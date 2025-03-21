@@ -39,12 +39,24 @@ public class DependencyManager {
                 .repository("https://repo1.maven.org/maven2/")
                 .build();
 
+        Library hikari = Library.builder()
+                .artifactId("HikariCP")
+                .groupId("com{}zaxxer")
+                .version("6.2.1")
+                .relocate(Relocation.builder()
+                        .pattern("com{}zaxxer")
+                        .relocatedPattern("lol{}vedant{}playerobjectives{}libs{}hikaricp")
+                        .build()
+                )
+                .repository("https://repo1.maven.org/maven2/")
+                .build();
 
 
 
         libraryManager.loadLibrary(acf);
         libraryManager.addMavenCentral();
         libraryManager.loadLibrary(xseries);
+        libraryManager.loadLibrary(hikari);
 
     }
 }
