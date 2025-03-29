@@ -25,7 +25,7 @@ public class Objective {
         return taskList;
     }
 
-    public Task getTask(String id) {
+    public Task getTask(int id) {
         return taskList.get(id);
     }
 

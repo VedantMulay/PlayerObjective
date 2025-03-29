@@ -7,7 +7,7 @@ import org.bukkit.event.HandlerList;
 
 public class TaskStartEvent extends Event {
 
-    private final HandlerList handlerList = new HandlerList();
+    private static final HandlerList handlers = new HandlerList();
     private final Player player;
     private final Task task;
 
@@ -18,7 +18,11 @@ public class TaskStartEvent extends Event {
 
     @Override
     public HandlerList getHandlers() {
-        return handlerList;
+        return handlers;
+    }
+
+    public static HandlerList getHandlerList() {
+        return handlers;
     }
 
     public Player getPlayer() {

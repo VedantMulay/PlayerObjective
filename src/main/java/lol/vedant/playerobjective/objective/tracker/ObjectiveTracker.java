@@ -2,6 +2,7 @@ package lol.vedant.playerobjective.objective.tracker;
 
 import lol.vedant.playerobjective.PlayerObjective;
 import lol.vedant.playerobjective.event.ObjectiveStartEvent;
+import lol.vedant.playerobjective.event.TaskCompleteEvent;
 import lol.vedant.playerobjective.event.TaskStartEvent;
 import lol.vedant.playerobjective.objective.Objective;
 import lol.vedant.playerobjective.objective.task.Task;
@@ -24,8 +25,11 @@ public class ObjectiveTracker implements Tracker {
         activeObjectives.put(player, objective);
 
         //get the first task in the task list
-        Task firstTask = objective.getTaskList().get(1);
+        Task firstTask = objective.getTaskList().get(0);
         currentTask.put(player, firstTask);
+
+        plugin.getLogger().info("Started Objective");
+        System.out.println(firstTask);
 
         //fire events for further proceedings
         Bukkit.getServer().getPluginManager().callEvent(new TaskStartEvent(player, firstTask));
@@ -56,18 +60,23 @@ public class ObjectiveTracker implements Tracker {
     }
 
     @Override
-    public Objective getNextTask(Player player) {
-        return null;
+    public Task getNextTask(Player player) {
+        Task currentTask = getCurrentTask(player);
+        int nextTaskId = currentTask.getId() + 1;
+
+        return getCurrentObjective(player).getTask(nextTaskId);
     }
 
     @Override
     public boolean hasNextTask(Player player) {
-        return false;
+        return getCurrentObjective(player).getTaskList().containsKey(getCurrentTask(player).getId() + 1);
     }
 
     @Override
     public void completeCurrentTask(Player player) {
-
+        Task nextTask = getNextTask(player);
+        boolean hasNextTask = nextTask == null;
+        Bukkit.getServer().getPluginManager().callEvent(new TaskCompleteEvent(player, getCurrentTask(player), getNextTask(player), hasNextTask));
     }
 
     @Override

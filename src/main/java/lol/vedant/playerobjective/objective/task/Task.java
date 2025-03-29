@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Task {
 
-
+    private int id;
     private final String name;
     private final String description;
     private final TaskType type;
@@ -33,5 +33,13 @@ public class Task {
 
     public List<String> getCompleteAction() {
         return completeAction;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
     }
 }

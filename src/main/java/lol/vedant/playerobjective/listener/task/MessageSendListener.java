@@ -1,7 +1,10 @@
 package lol.vedant.playerobjective.listener.task;
 
 import lol.vedant.playerobjective.PlayerObjective;
+import lol.vedant.playerobjective.event.TaskCompleteEvent;
 import lol.vedant.playerobjective.objective.task.MessageSendTask;
+import lol.vedant.playerobjective.objective.task.Task;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -21,10 +24,14 @@ public class MessageSendListener implements Listener {
             MessageSendTask task = (MessageSendTask) playerTask;
 
             if (task.getMessage().equalsIgnoreCase(msg)) {
-               player.sendMessage("Task Completed");
-            }
-        }
+                Task nextTask = plugin.getObjectiveTracker().getNextTask(player);
+                boolean hasNextTask = nextTask == null;
 
+                //Call event on main thread
+                Bukkit.getScheduler().runTask(plugin, () -> Bukkit.getServer().getPluginManager().callEvent(new TaskCompleteEvent(player, task, nextTask, hasNextTask)));
+            }
+
+        }
     }
 
 }

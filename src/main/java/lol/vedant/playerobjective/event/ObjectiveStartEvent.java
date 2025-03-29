@@ -7,7 +7,7 @@ import org.bukkit.event.HandlerList;
 
 public class ObjectiveStartEvent extends Event {
 
-    HandlerList handlerList = new HandlerList();
+    static HandlerList handlerList = new HandlerList();
     private final Player player;
     private final Objective objective;
 
@@ -18,6 +18,10 @@ public class ObjectiveStartEvent extends Event {
 
     @Override
     public HandlerList getHandlers() {
+        return handlerList;
+    }
+
+    public static HandlerList getHandlerList() {
         return handlerList;
     }
 

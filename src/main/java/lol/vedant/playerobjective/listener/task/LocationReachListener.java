@@ -1,7 +1,10 @@
 package lol.vedant.playerobjective.listener.task;
 
 import lol.vedant.playerobjective.PlayerObjective;
+import lol.vedant.playerobjective.event.TaskCompleteEvent;
 import lol.vedant.playerobjective.objective.task.LocationReachTask;
+import lol.vedant.playerobjective.objective.task.Task;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,7 +33,9 @@ public class LocationReachListener implements Listener {
             double triggerRadiusSquared = triggerRadius * triggerRadius;
 
             if (distanceSquared <= triggerRadiusSquared) {
-                player.sendMessage("You reached the objective location!");
+                Task nextTask = plugin.getObjectiveTracker().getNextTask(player);
+                boolean hasNextTask = nextTask == null;
+                Bukkit.getServer().getPluginManager().callEvent(new TaskCompleteEvent(player, task, nextTask, hasNextTask));
 
             }
         }

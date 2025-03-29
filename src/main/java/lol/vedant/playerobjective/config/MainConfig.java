@@ -3,7 +3,7 @@ package lol.vedant.playerobjective.config;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class MainConfig extends ConfigManager{
+public class MainConfig extends ConfigManager {
 
     public MainConfig(JavaPlugin plugin, String name, String dir) {
         super(plugin, name, dir);
