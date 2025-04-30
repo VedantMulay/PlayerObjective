@@ -2,6 +2,7 @@ package lol.vedant.playerobjective;
 
 
 import co.aikar.commands.BukkitCommandManager;
+import lol.vedant.playerobjective.action.ActionManager;
 import lol.vedant.playerobjective.command.ObjectiveStartCommand;
 import lol.vedant.playerobjective.command.debug.DebugCommand;
 import lol.vedant.playerobjective.lib.DependencyManager;
@@ -20,12 +21,14 @@ public final class PlayerObjective extends JavaPlugin {
     public static PlayerObjective instance;
     public ObjectiveManager objectiveManager;
     public ObjectiveTracker objectiveTracker;
+    public ActionManager actionManager;
 
 
     @Override
     public void onEnable() {
         instance = this;
         commandManager = new BukkitCommandManager(this);
+        actionManager = new ActionManager(this);
         registerCommand();
 
         getLogger().info("Registering Events...");
@@ -69,5 +72,9 @@ public final class PlayerObjective extends JavaPlugin {
     public void registerCommand() {
         commandManager.registerCommand(new ObjectiveStartCommand());
         commandManager.registerCommand(new DebugCommand());
+    }
+
+    public ActionManager getActionManager() {
+        return actionManager;
     }
 }
