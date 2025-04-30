@@ -37,16 +37,24 @@ public class ObjectiveManager {
                 TaskType type = TaskType.valueOf(task.getString("type"));
                 switch(type) {
                     case BLOCK_BREAK:
-                        objective.taskList.put(taskCounter, new BlockBreakTask(task));
+                        BlockBreakTask breakTask = new BlockBreakTask(task);
+                        breakTask.setId(taskCounter);
+                        objective.taskList.put(taskCounter, breakTask);
                         break;
                     case BLOCK_PLACE:
-                        objective.taskList.put(taskCounter, new BlockPlaceTask(task));
+                        BlockPlaceTask placeTask = new BlockPlaceTask(task);
+                        placeTask.setId(taskCounter);
+                        objective.taskList.put(taskCounter, placeTask);
                         break;
                     case MESSAGE_SEND:
-                        objective.taskList.put(taskCounter, new MessageSendTask(task));
+                        MessageSendTask messageTask = new MessageSendTask(task);
+                        messageTask.setId(taskCounter);
+                        objective.taskList.put(taskCounter, messageTask);
                         break;
                     case LOCATION_REACH:
-                        objective.taskList.put(taskCounter, new LocationReachTask(task));
+                        LocationReachTask locationTask = new LocationReachTask(task);
+                        locationTask.setId(taskCounter);
+                        objective.taskList.put(taskCounter, locationTask);
                         break;
                 }
                 taskCounter++;

@@ -3,7 +3,7 @@ package lol.vedant.playerobjective;
 
 import co.aikar.commands.BukkitCommandManager;
 import lol.vedant.playerobjective.command.ObjectiveStartCommand;
-import lol.vedant.playerobjective.config.ConfigManager;
+import lol.vedant.playerobjective.command.debug.DebugCommand;
 import lol.vedant.playerobjective.lib.DependencyManager;
 import lol.vedant.playerobjective.listener.ObjectiveListener;
 import lol.vedant.playerobjective.listener.task.*;
@@ -68,5 +68,6 @@ public final class PlayerObjective extends JavaPlugin {
 
     public void registerCommand() {
         commandManager.registerCommand(new ObjectiveStartCommand());
+        commandManager.registerCommand(new DebugCommand());
     }
 }

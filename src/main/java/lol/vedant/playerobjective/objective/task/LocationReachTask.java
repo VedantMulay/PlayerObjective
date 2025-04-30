@@ -1,5 +1,6 @@
 package lol.vedant.playerobjective.objective.task;
 
+import lol.vedant.playerobjective.utils.Utils;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -11,7 +12,7 @@ public class LocationReachTask extends Task {
 
     public LocationReachTask(ConfigurationSection config) {
         super(config);
-        this.location = config.getLocation("location");
+        this.location = Utils.getLocation(config.getString("location"));
         this.triggerRadius = config.getInt("trigger_radius");
     }
 

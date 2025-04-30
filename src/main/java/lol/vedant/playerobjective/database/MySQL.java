@@ -4,6 +4,7 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import lol.vedant.playerobjective.PlayerObjective;
 import lol.vedant.playerobjective.config.MainConfig;
+import lol.vedant.playerobjective.objective.Objective;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -91,10 +92,11 @@ public class MySQL implements Database {
                 " userId INTEGER PRIMARY KEY AUTO_INCREMENT," +
                 " name VARCHAR(255) NOT NULL," +
                 " uuid VARCHAR(36) NOT NULL UNIQUE," +
-                " objective_data JSON" +
+                " objective_data JSON," +
+                " completed_objectives JSON" +
                 ");";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.execute();
         } catch (SQLException e) {
@@ -105,12 +107,13 @@ public class MySQL implements Database {
     @Override
     public boolean exists(UUID uuid) {
         String sql = "SELECT * FROM user_data WHERE uuid = ?";
-        try(Connection connection = dataSource.getConnection()) {
+
+        try (Connection connection = dataSource.getConnection()) {
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setString(1, uuid.toString());
 
             ResultSet rs = ps.executeQuery();
-            if(rs.next()) {
+            if (rs.next()) {
                 return true;
             }
 
@@ -121,7 +124,37 @@ public class MySQL implements Database {
     }
 
     @Override
-    public void saveData() {
+    public void saveData(UUID uuid, Objective objective) {
+        String sql = "INSERT INTO user_data (objective_data) VALUES (?) WHERE uuid = ?";
+        String json = DataSerializer.getJson(objective);
 
+        try (Connection connection = dataSource.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+
+            ps.setString(1, json);
+            ps.setString(2, uuid.toString());
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
+
+    public Objective getData(UUID uuid) {
+        String sql = "SELECT * FROM user_data WHERE uuid = ?";
+        try (Connection connection = dataSource.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, uuid.toString());
+
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()) {
+                return DataSerializer.fromJson(rs.getString("objective_data"), Objective.class);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 }

@@ -1,7 +1,10 @@
 package lol.vedant.playerobjective.listener.task;
 
 import lol.vedant.playerobjective.PlayerObjective;
+import lol.vedant.playerobjective.event.ObjectiveCompleteEvent;
 import lol.vedant.playerobjective.event.TaskCompleteEvent;
+import lol.vedant.playerobjective.objective.tracker.ObjectiveTracker;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,8 +16,15 @@ public class TaskCompleteListener implements Listener {
     @EventHandler
     public void onTaskComplete(TaskCompleteEvent e) {
         Player player = e.getPlayer();
+
+        if(e.getNextTask() == null) {
+            Bukkit.getServer().getPluginManager().callEvent(new ObjectiveCompleteEvent(player, plugin.getObjectiveTracker().getCurrentObjective(player)));
+            plugin.getObjectiveTracker().clearCurrentObjective(player);
+            return;
+        }
+        plugin.getLogger().info(player.getName() + " has completed a task");
         plugin.getObjectiveTracker().setCurrentTask(player, e.getNextTask());
-        System.out.println(e.getNextTask());
+
     }
 
 

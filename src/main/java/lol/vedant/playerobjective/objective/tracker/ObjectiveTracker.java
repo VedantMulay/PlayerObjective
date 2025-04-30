@@ -52,6 +52,10 @@ public class ObjectiveTracker implements Tracker {
         activeObjectives.replace(player, objective);
     }
 
+    public void clearCurrentObjective(Player player) {
+        activeObjectives.remove(player);
+    }
+
     public void setCurrentTask(Player player, Task task) {
         if(currentTask.get(player) == null) {
             return;
